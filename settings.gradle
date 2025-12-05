@@ -1,0 +1,3 @@
+rootProject.name = 'simplelang-interpreter'
+include 'task1'
+
