@@ -1,69 +1,71 @@
 # SimpleLang Interpreter
 
-A simple programming language interpreter built with ANTLR4. SimpleLang supports functions, variables, control flow, and basic I/O operations.
+A simple programming language interpreter built with Java and ANTLR4. It parses and executes SimpleLang programs with support for functions, variables, control flow, and basic I/O.
 
-## Features
+## What is this?
 
-- **Type System**: Supports `int`, `bool`, and `unit` types
-- **Functions**: Define and call functions with typed parameters
-- **Control Flow**: `if-then-else`, `while`, and `repeat-until` loops
-- **Operators**: Arithmetic (`+`, `-`, `*`, `/`), comparison (`==`, `<`, `>`, `<=`, `>=`), and logical (`&`, `|`, `^`, `~`)
-- **I/O**: `print`, `space`, and `newline` statements
-- **Type Checking**: Static type checking for function calls and expressions
+SimpleLang is a minimal programming language that supports:
+- Functions with typed parameters
+- Variables (int, bool, unit types)
+- Control flow (if/else, while loops, repeat-until)
+- Arithmetic and logical operations
+- Print statements for output
 
-## Requirements
+## Why is it useful?
 
-- Java 8 or higher
-- Gradle 8.14 or higher
-- ANTLR 4.13.1
+This project demonstrates how to build a language interpreter from scratch using ANTLR4 for parsing. It's a good example of:
+- Grammar-based language parsing
+- Abstract syntax tree traversal
+- Type checking
+- Expression evaluation
+- Function call handling with scoping
 
-## Building
+## How it works
 
-The project uses Gradle for building. The ANTLR grammar files will be automatically processed to generate the lexer and parser.
+The interpreter uses ANTLR4 to parse SimpleLang source code into an abstract syntax tree, then walks the tree to execute the program. It maintains a call stack for function invocations and tracks variable scopes.
+
+## How to use
+
+### Via IntelliJ IDEA
+
+1. **Open the project:**
+   - Open IntelliJ IDEA
+   - File → Open → Select the `coursework` folder
+   - IntelliJ should detect it as a Gradle project
+
+2. **Build the project:**
+   - IntelliJ will automatically sync Gradle dependencies
+   - Or run: `./gradlew build` in the terminal
+
+3. **Run a program:**
+   - Create a `.simp` file with your SimpleLang code (or use an existing one)
+   - Right-click on `Main.java` → Run 'Main.main()'
+   - Or create a run configuration:
+     - Run → Edit Configurations
+     - Add new Application configuration
+     - Main class: `Main`
+     - Program arguments: (optional) command-line args like `5 true`
+     - Redirect input from: your `.simp` file
+
+4. **Alternative - Use Gradle run task:**
+   - Open the Gradle tool window (View → Tool Windows → Gradle)
+   - Navigate to `task1` → Tasks → application → `run`
+   - Double-click to run (it will read from stdin)
+
+### Via Command Line
 
 ```bash
+# Build
 ./gradlew build
-```
 
-## Running
-
-To run the interpreter, provide a SimpleLang program via standard input:
-
-```bash
+# Run (reads from stdin)
 ./gradlew run
+
+# Or compile and run manually
+java -cp "task1/build/classes/java/main:antlr-4.13.1-complete.jar" Main < yourfile.simp
 ```
 
-Or compile and run manually:
-
-```bash
-./gradlew build
-java -cp "build/classes/java/main:../antlr-4.13.1-complete.jar" Main
-```
-
-## SimpleLang Syntax
-
-### Function Definition
-
-```
-int add(int x, int y) {
-    int result := x + y;
-    result
-}
-```
-
-### Main Function
-
-Every program must have a `main` function:
-
-```
-int main(int arg1, bool arg2) {
-    print arg1;
-    if arg2 then { print 1 } else { print 0 };
-    0
-}
-```
-
-### Example Program
+## Example Program
 
 ```
 int factorial(int n) {
@@ -83,31 +85,11 @@ int main(int n) {
 }
 ```
 
-## Language Features
-
-- **Variables**: Declare with type and initialize with `:=`
-- **Expressions**: Arithmetic, boolean, and comparison operations
-- **Blocks**: Use `{ }` to create expression sequences
-- **Function Calls**: Call functions with arguments
-- **Printing**: Use `print`, `space`, and `newline` for output
+Every program needs a `main` function. Pass arguments via command line or program arguments in IntelliJ.
 
 ## Project Structure
 
-```
-.
-├── task1/
-│   ├── src/
-│   │   ├── SimpleLang.g4          # ANTLR grammar definition
-│   │   ├── SimpleLangInterpreter.java  # Interpreter implementation
-│   │   ├── Main.java               # Entry point
-│   │   └── [Generated ANTLR files]
-│   └── build.gradle
-├── antlr-4.13.1-complete.jar      # ANTLR runtime
-├── gradlew                         # Gradle wrapper
-└── settings.gradle
-```
-
-## License
-
-This project uses ANTLR4, which is licensed under the BSD License. See `ANTLR_LICENSE.txt` for details.
-
+- `task1/src/SimpleLang.g4` - ANTLR grammar definition
+- `task1/src/SimpleLangInterpreter.java` - The interpreter implementation
+- `task1/src/Main.java` - Entry point
+- `antlr-4.13.1-complete.jar` - ANTLR runtime library
